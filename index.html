@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickBill - Invoice Generator</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <section class="section-form">
+        <div class="form-header">
+          <h2>
+            <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
+            Create Invoice
+          </h2>
+        </div>
+
+        <form class="invoice-form">
+          <div class="form-section">
+            <h3>
+              <i class="fa-solid fa-user" aria-hidden="true"></i> Client Info
+            </h3>
+            <div class="form-group">
+              <label>Client Name</label>
+              <input
+                type="text"
+                class="input-client-name"
+                placeholder="e.g. Juicy Couture"
+              />
+            </div>
+            <div class="form-group">
+              <label>Address</label>
+              <input
+                type="text"
+                class="input-client-address"
+                placeholder="e.g. 16 omu street, Awada, Anambra State"
+              />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input
+                type="text"
+                class="input-client-phone"
+                placeholder="e.g. 08012345678"
+              />
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>
+              <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Item
+              Details
+            </h3>
+            <div class="form-group">
+              <label>Description</label>
+              <input
+                type="text"
+                class="input-desc"
+                placeholder="e.g. Eva Water"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Price (₦)</label>
+                <input type="number" class="input-price" placeholder="0.00" />
+              </div>
+              <div class="form-group">
+                <label>Qty</label>
+                <input
+                  type="number"
+                  class="input-qty"
+                  placeholder="1"
+                  value="1"
+                />
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--add">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Item
+            </button>
+          </div>
+        </form>
+
+        <div class="actions">
+          <button type="button" class="btn btn--whatsapp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send
+            Invoice to WhatsApp
+          </button>
+          <button type="button" class="btn btn--print">
+            <i class="fa-solid fa-print" aria-hidden="true"></i> Download PDF
+          </button>
+        </div>
+      </section>
+
+      <section class="section-preview">
+        <div class="invoice">
+          <header class="invoice__header">
+            <div class="invoice__brand">
+              <h1>
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i> QUICKBILL
+              </h1>
+              <div class="my-details">
+                <p><strong>Issued By:</strong> Favy Atelier</p>
+                <p>Lagos, Nigeria</p>
+                <p>+234 800 000 3233</p>
+              </div>
+            </div>
+
+            <div class="invoice__meta">
+              <div class="meta-group">
+                <p class="label">Date Issued</p>
+                <p class="date-now bold"></p>
+              </div>
+
+              <div class="client-display">
+                <p class="label">Bill To:</p>
+                <h3 class="display-client-name">Client Name</h3>
+                <p class="display-client-address">Client Address</p>
+                <p class="display-client-phone">Client Phone</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="invoice__body">
+            <div class="row header-row">
+              <span>Item</span>
+              <span>Qty</span>
+              <span>Price</span>
+              <span>Total</span>
+              <span></span>
+            </div>
+
+            <div class="invoice__items"></div>
+          </div>
+
+          <div class="invoice__footer">
+            <div class="summary">
+              <p class="summary__label">Grand Total</p>
+              <p class="summary__value">₦0.00</p>
+            </div>
+
+            <div class="payment-info">
+              <h4>
+                <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                Payment Details
+              </h4>
+              <div class="bank-details">
+                <p><strong>Bank:</strong> GTBank</p>
+                <p><strong>Account Name:</strong> Favour Chinyere</p>
+                <p>
+                  <strong>Account Number:</strong>
+                  <span class="mono">0123456789</span>
+                </p>
+              </div>
+              <p class="note">Please send proof of payment to WhatsApp.</p>
+            </div>
+
+            <p class="thank-you">Thank you for trusting our brand!</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

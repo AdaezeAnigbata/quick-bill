@@ -1,0 +1,466 @@
+/* 1. VARIABLES */
+
+$color-primary: #2c3e50;
+$color-secondary: #2ecc71;
+$color-accent: #e67e22;
+$color-whatsapp: #25d366;
+$color-text: #444;
+$color-bg: #f3f3f3;
+$color-white: #fff;
+$color-danger: #e74c3c;
+
+$font-primary: "Inter", sans-serif;
+
+/*2. IMPORT */
+
+@import "base";
+
+/*3. FORMS & INPUTS */
+
+.form-group {
+  margin-bottom: 2rem;
+
+  label {
+    display: block;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    color: #ccc;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    padding: 1.2rem;
+    border-radius: 5px;
+    border: none;
+    font-size: 1.6rem;
+    color: $color-primary;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba($color-secondary, 0.5);
+    }
+
+    &::placeholder {
+      color: #bbb;
+    }
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: 1.5rem;
+
+  .form-group {
+    flex: 1;
+  }
+}
+
+/*4. BUTTON*/
+
+.btn {
+  border: none;
+  padding: 1.5rem 3rem;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 1.6rem;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  transition:
+    background-color 0.3s,
+    transform 0.2s,
+    color 0.2s;
+
+  i {
+    font-size: 1.8rem;
+    vertical-align: middle;
+  }
+
+  &--add {
+    background-color: $color-secondary;
+    color: $color-primary;
+    margin-top: 1rem;
+
+    &:hover {
+      background-color: darken($color-secondary, 10%);
+    }
+  }
+
+  &--print {
+    background-color: $color-text;
+    color: $color-white;
+    margin-top: 1.5rem;
+
+    &:hover {
+      background-color: black;
+    }
+  }
+
+  &--whatsapp {
+    background-color: $color-whatsapp;
+    color: $color-white;
+    margin-top: auto;
+
+    &:hover {
+      background-color: darken($color-whatsapp, 10%);
+    }
+  }
+
+  &--delete {
+    background: none;
+    color: #ccc;
+    font-size: 2rem;
+    padding: 0.5rem;
+
+    &:hover {
+      color: $color-danger;
+      transform: scale(1.2);
+    }
+  }
+}
+
+/*5. LAYOUT */
+
+.app {
+  display: flex;
+  width: 110rem;
+  max-width: 95%;
+  height: 90vh;
+  background-color: $color-white;
+  box-shadow: 0 3rem 8rem rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* LEFT PANEL */
+.section-form {
+  flex: 0 0 35%;
+  padding: 4rem;
+  background-color: $color-primary;
+  color: $color-white;
+
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+
+  h2 {
+    font-size: 2.4rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1.5rem;
+
+    i {
+      margin-right: 1rem;
+      color: $color-secondary;
+      vertical-align: middle;
+    }
+  }
+
+  .form-section {
+    margin-bottom: 4rem;
+
+    h3 {
+      font-size: 1.4rem;
+      color: $color-secondary;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+
+      i {
+        margin-right: 1rem;
+        vertical-align: middle;
+      }
+    }
+  }
+}
+
+/* RIGHT PANEL */
+.section-preview {
+  flex: 1;
+  padding: 5rem;
+  background-color: $color-white;
+  overflow-y: auto;
+
+  .invoice {
+    &__header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4rem;
+      border-bottom: 2px solid $color-bg;
+      padding-bottom: 2rem;
+
+      h1 {
+        font-size: 3.6rem;
+        color: $color-primary;
+        letter-spacing: -1px;
+
+        i {
+          color: $color-accent;
+          margin-right: 1rem;
+        }
+      }
+
+      .my-details {
+        font-size: 1.4rem;
+        color: #777;
+        margin-top: 0.8rem;
+        line-height: 1.6;
+      }
+
+      .invoice__meta {
+        text-align: right;
+
+        .label {
+          font-size: 1.2rem;
+          text-transform: uppercase;
+          color: #999;
+          letter-spacing: 1px;
+        }
+
+        .bold {
+          font-weight: 700;
+          font-size: 1.6rem;
+          color: $color-primary;
+          margin-bottom: 2rem;
+        }
+
+        .client-display {
+          background: #f8f9fa;
+          padding: 2rem;
+          border-radius: 8px;
+          min-width: 25rem;
+
+          h3 {
+            font-size: 1.8rem;
+            color: $color-primary;
+          }
+
+          p {
+            font-size: 1.4rem;
+            color: #666;
+          }
+        }
+      }
+    }
+
+    &__body {
+      .row {
+        display: grid;
+        grid-template-columns: 2.5fr 0.5fr 1fr 1fr 0.5fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .header-row {
+        font-weight: 700;
+        background-color: $color-bg;
+        padding: 1.5rem;
+        border-radius: 5px;
+        text-transform: uppercase;
+        font-size: 1.4rem;
+      }
+
+      .item-row {
+        padding: 2rem 1.5rem;
+        border-bottom: 1px solid #eee;
+        font-size: 1.5rem;
+
+        .item-price,
+        .item-total {
+          font-variant-numeric: tabular-nums;
+          font-family: monospace;
+        }
+      }
+    }
+
+    &__footer {
+      margin-top: 4rem;
+
+      .summary {
+        text-align: right;
+        margin-bottom: 4rem;
+
+        .payment-info {
+          background-color: #f0f4f8;
+          padding: 2.5rem;
+          border-radius: 8px;
+          border-left: 5px solid $color-primary;
+
+          h4 {
+            color: $color-primary;
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+            text-transform: uppercase;
+
+            i {
+              margin-right: 1rem;
+            }
+          }
+
+          .bank-details p {
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+            color: #555;
+          }
+
+          .mono {
+            font-family: monospace;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            background: $color-white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 3px;
+            color: $color-primary;
+            font-weight: 700;
+          }
+
+          .note {
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+            color: #888;
+            font-style: italic;
+          }
+        }
+
+        .thank-you {
+          text-align: center;
+          margin-top: 4rem;
+          color: #bbb;
+          font-size: 1.4rem;
+        }
+
+        &__value {
+          font-size: 4rem;
+          font-weight: 700;
+          color: $color-primary;
+          font-variant-numeric: tabular-nums;
+        }
+      }
+    }
+  }
+}
+
+/* 6. RESPONSIVE*/
+
+@media (max-width: 900px) {
+  .app {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    align-items: stretch;
+  }
+
+  .app {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    border-radius: 0;
+  }
+
+  /* FORM SECTION */
+  .section-form {
+    padding: 2.5rem 1.8rem;
+  }
+
+  .section-form h2 {
+    font-size: 2rem;
+  }
+
+  .form-section h3 {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+  }
+
+  .form-group input {
+    padding: 1.4rem;
+    font-size: 1.6rem;
+  }
+
+  /* Stack price & qty vertically */
+  .form-row {
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  /* BUTTONS */
+  .btn {
+    padding: 1.6rem;
+    font-size: 1.6rem;
+  }
+
+  /* PREVIEW SECTION */
+  .section-preview {
+    padding: 2rem 1.5rem;
+  }
+
+  .invoice__header {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: left;
+  }
+
+  .invoice__header h1 {
+    font-size: 2.6rem;
+  }
+
+  .invoice__meta {
+    text-align: left !important;
+  }
+
+  .client-display {
+    width: 100%;
+  }
+
+  /* INVOICE TABLE */
+  .invoice__body {
+    overflow-x: auto;
+  }
+
+  .invoice__body .row {
+    min-width: 52rem;
+  }
+
+  /* TOTAL */
+  .summary__value {
+    font-size: 3rem;
+  }
+
+  /* PAYMENT SECTION */
+  .payment-info {
+    padding: 2rem;
+  }
+}
+
+/* ========================
+   7. PRINT MODE
+   ======================== */
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .section-form {
+    display: none !important;
+  }
+
+  .app {
+    width: 100%;
+    box-shadow: none;
+    height: auto;
+  }
+}

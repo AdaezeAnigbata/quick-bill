@@ -1,0 +1,482 @@
+@charset "UTF-8";
+/* 1. VARIABLES */
+/*2. IMPORT */
+/* RESET & GLOBAL SELECTORS*/
+/* 1. CSS Fallback Variables (Future-proofing) */
+:root {
+  --font-primary: "Inter", sans-serif;
+  --color-text: #444;
+  --color-bg: #f3f3f3;
+}
+
+/* 2. Universal Reset */
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 3. HTML Setup */
+html {
+  /* 62.5% of 16px = 10px → 1rem = 10px */
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+/* 4. Body Styling */
+body {
+  font-family: "Inter", sans-serif, var(--font-primary);
+  color: #444;
+  background-color: #f3f3f3;
+  font-size: 1.6rem; /* 16px */
+  line-height: 1.6;
+  min-height: 100vh; /* safer than height: 100vh */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Improve numeric alignment for invoices */
+  font-feature-settings: "tnum" 1;
+}
+
+/* 5. Make Form Elements Inherit Font */
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* 6. Responsive Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 7. Remove List Bullets */
+ul {
+  list-style: none;
+}
+
+/* 8. Remove Link Underlines */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 9. Accessible Focus Styles */
+:focus-visible {
+  outline: 3px solid #2ecc71;
+  outline-offset: 3px;
+}
+
+/* Text Selection */
+::-moz-selection {
+  background-color: #2ecc71;
+  color: #fff;
+}
+::selection {
+  background-color: #2ecc71;
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2c3e50;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ccc #f1f1f1;
+}
+
+/*3. FORMS & INPUTS */
+.form-group {
+  margin-bottom: 2rem;
+}
+.form-group label {
+  display: block;
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+  color: #ccc;
+  font-weight: 500;
+}
+.form-group input {
+  width: 100%;
+  padding: 1.2rem;
+  border-radius: 5px;
+  border: none;
+  font-size: 1.6rem;
+  color: #2c3e50;
+}
+.form-group input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.5);
+}
+.form-group input::-moz-placeholder {
+  color: #bbb;
+}
+.form-group input::placeholder {
+  color: #bbb;
+}
+
+.form-row {
+  display: flex;
+  gap: 1.5rem;
+}
+.form-row .form-group {
+  flex: 1;
+}
+
+/*4. BUTTON*/
+.btn {
+  border: none;
+  padding: 1.5rem 3rem;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 1.6rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  transition: background-color 0.3s, transform 0.2s, color 0.2s;
+}
+.btn i {
+  font-size: 1.8rem;
+  vertical-align: middle;
+}
+.btn--add {
+  background-color: #2ecc71;
+  color: #2c3e50;
+  margin-top: 1rem;
+}
+.btn--add:hover {
+  background-color: rgb(36.616, 162.384, 89.948);
+}
+.btn--print {
+  background-color: #444;
+  color: #fff;
+  margin-top: 1.5rem;
+}
+.btn--print:hover {
+  background-color: black;
+}
+.btn--whatsapp {
+  background-color: #25d366;
+  color: #fff;
+  margin-top: auto;
+}
+.btn--whatsapp:hover {
+  background-color: rgb(29.3911290323, 167.6088709677, 81.0241935484);
+}
+.btn--delete {
+  background: none;
+  color: #ccc;
+  font-size: 2rem;
+  padding: 0.5rem;
+}
+.btn--delete:hover {
+  color: #e74c3c;
+  transform: scale(1.2);
+}
+
+/*5. LAYOUT */
+.app {
+  display: flex;
+  width: 110rem;
+  max-width: 95%;
+  height: 90vh;
+  background-color: #fff;
+  box-shadow: 0 3rem 8rem rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* LEFT PANEL */
+.section-form {
+  flex: 0 0 35%;
+  padding: 4rem;
+  background-color: #2c3e50;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.section-form h2 {
+  font-size: 2.4rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1.5rem;
+}
+.section-form h2 i {
+  margin-right: 1rem;
+  color: #2ecc71;
+  vertical-align: middle;
+}
+.section-form .form-section {
+  margin-bottom: 4rem;
+}
+.section-form .form-section h3 {
+  font-size: 1.4rem;
+  color: #2ecc71;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.section-form .form-section h3 i {
+  margin-right: 1rem;
+  vertical-align: middle;
+}
+
+/* RIGHT PANEL */
+.section-preview {
+  flex: 1;
+  padding: 5rem;
+  background-color: #fff;
+  overflow-y: auto;
+}
+.section-preview .invoice__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4rem;
+  border-bottom: 2px solid #f3f3f3;
+  padding-bottom: 2rem;
+}
+.section-preview .invoice__header h1 {
+  font-size: 3.6rem;
+  color: #2c3e50;
+  letter-spacing: -1px;
+}
+.section-preview .invoice__header h1 i {
+  color: #e67e22;
+  margin-right: 1rem;
+}
+.section-preview .invoice__header .my-details {
+  font-size: 1.4rem;
+  color: #777;
+  margin-top: 0.8rem;
+  line-height: 1.6;
+}
+.section-preview .invoice__header .invoice__meta {
+  text-align: right;
+}
+.section-preview .invoice__header .invoice__meta .label {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  color: #999;
+  letter-spacing: 1px;
+}
+.section-preview .invoice__header .invoice__meta .bold {
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: #2c3e50;
+  margin-bottom: 2rem;
+}
+.section-preview .invoice__header .invoice__meta .client-display {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 8px;
+  min-width: 25rem;
+}
+.section-preview .invoice__header .invoice__meta .client-display h3 {
+  font-size: 1.8rem;
+  color: #2c3e50;
+}
+.section-preview .invoice__header .invoice__meta .client-display p {
+  font-size: 1.4rem;
+  color: #666;
+}
+.section-preview .invoice__body .row {
+  display: grid;
+  grid-template-columns: 2.5fr 0.5fr 1fr 1fr 0.5fr;
+  gap: 2rem;
+  align-items: center;
+}
+.section-preview .invoice__body .header-row {
+  font-weight: 700;
+  background-color: #f3f3f3;
+  padding: 1.5rem;
+  border-radius: 5px;
+  text-transform: uppercase;
+  font-size: 1.4rem;
+}
+.section-preview .invoice__body .item-row {
+  padding: 2rem 1.5rem;
+  border-bottom: 1px solid #eee;
+  font-size: 1.5rem;
+}
+.section-preview .invoice__body .item-row .item-price,
+.section-preview .invoice__body .item-row .item-total {
+  font-variant-numeric: tabular-nums;
+  font-family: monospace;
+}
+.section-preview .invoice__footer {
+  margin-top: 4rem;
+}
+.section-preview .invoice__footer .summary {
+  text-align: right;
+  margin-bottom: 4rem;
+}
+.section-preview .invoice__footer .summary .payment-info {
+  background-color: #f0f4f8;
+  padding: 2.5rem;
+  border-radius: 8px;
+  border-left: 5px solid #2c3e50;
+}
+.section-preview .invoice__footer .summary .payment-info h4 {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+.section-preview .invoice__footer .summary .payment-info h4 i {
+  margin-right: 1rem;
+}
+.section-preview .invoice__footer .summary .payment-info .bank-details p {
+  margin-bottom: 0.8rem;
+  font-size: 1.5rem;
+  color: #555;
+}
+.section-preview .invoice__footer .summary .payment-info .mono {
+  font-family: monospace;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  background: #fff;
+  padding: 0.2rem 0.8rem;
+  border-radius: 3px;
+  color: #2c3e50;
+  font-weight: 700;
+}
+.section-preview .invoice__footer .summary .payment-info .note {
+  margin-top: 1.5rem;
+  font-size: 1.3rem;
+  color: #888;
+  font-style: italic;
+}
+.section-preview .invoice__footer .summary .thank-you {
+  text-align: center;
+  margin-top: 4rem;
+  color: #bbb;
+  font-size: 1.4rem;
+}
+.section-preview .invoice__footer .summary__value {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #2c3e50;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 6. RESPONSIVE*/
+@media (max-width: 900px) {
+  .app {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+@media (max-width: 600px) {
+  body {
+    align-items: stretch;
+  }
+  .app {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    border-radius: 0;
+  }
+  /* FORM SECTION */
+  .section-form {
+    padding: 2.5rem 1.8rem;
+  }
+  .section-form h2 {
+    font-size: 2rem;
+  }
+  .form-section h3 {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+  }
+  .form-group input {
+    padding: 1.4rem;
+    font-size: 1.6rem;
+  }
+  /* Stack price & qty vertically */
+  .form-row {
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  /* BUTTONS */
+  .btn {
+    padding: 1.6rem;
+    font-size: 1.6rem;
+  }
+  /* PREVIEW SECTION */
+  .section-preview {
+    padding: 2rem 1.5rem;
+  }
+  .invoice__header {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: left;
+  }
+  .invoice__header h1 {
+    font-size: 2.6rem;
+  }
+  .invoice__meta {
+    text-align: left !important;
+  }
+  .client-display {
+    width: 100%;
+  }
+  /* INVOICE TABLE */
+  .invoice__body {
+    overflow-x: auto;
+  }
+  .invoice__body .row {
+    min-width: 52rem;
+  }
+  /* TOTAL */
+  .summary__value {
+    font-size: 3rem;
+  }
+  /* PAYMENT SECTION */
+  .payment-info {
+    padding: 2rem;
+  }
+}
+/* ========================
+   7. PRINT MODE
+   ======================== */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .section-form {
+    display: none !important;
+  }
+  .app {
+    width: 100%;
+    box-shadow: none;
+    height: auto;
+  }
+}/*# sourceMappingURL=style.css.map */
